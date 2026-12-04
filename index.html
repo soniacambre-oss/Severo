@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Severo 5º</title>
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--text:#1f1b3a;--muted:#5c5780;--mate:#ff6b6b;--soc:#f4a300;--nat:#2bb673;--plas:#7c5cff;--line:#1f1b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#14112b;--card:#221d45;--text:#f3f0ff;--muted:#b6b0e0;--line:#000}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--text);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header{text-align:center;padding:2.5rem 1rem 1.5rem}
+h1{font-size:clamp(1.8rem,6vw,3rem);margin:.2em 0}
+header p{color:var(--muted);font-size:1.1rem;margin:0}
+.badge{display:inline-block;background:var(--plas);color:#fff;border-radius:99px;padding:.3em 1em;font-weight:bold}
+main{max-width:960px;margin:auto;padding:0 1rem 3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.mat{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line);padding:1.2rem;text-align:center;cursor:pointer;font:inherit;color:var(--text);transition:transform .1s}
+.mat:hover,.mat:focus-visible{transform:translateY(-3px)}
+.mat[aria-pressed=true]{outline:4px solid var(--c);outline-offset:3px}
+.mat .e{font-size:2.8rem;display:block}
+.mat b{font-size:1.25rem;display:block;margin:.2em 0}
+.mat span.s{color:var(--muted);font-size:.95rem}
+.mat{border-top:12px solid var(--c)}
+h2{margin:2rem 0 1rem}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.act{display:block;text-decoration:none;color:var(--text);background:var(--card);border:3px solid var(--line);border-left:12px solid var(--c);border-radius:14px;padding:1rem}
+.act:hover{transform:translateY(-2px)}
+.act .e{font-size:2rem}.act b{display:block;margin:.2em 0}.act small{color:var(--muted)}
+.vacio{background:var(--card);border:3px dashed var(--muted);border-radius:14px;padding:1.5rem;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">🚀 5.º de Primaria</span>
+  <h1>Severo 5º</h1>
+  <p>Elige una misión, supera retos y sube de nivel.</p>
+</header>
+<main>
+  <div class="grid" id="materias"></div>
+  <h2 id="titulo">🎮 Todas las misiones</h2>
+  <div class="acts" id="lista"></div>
+</main>
+<footer>Hecho con Claude · Severo 5º</footer>
+<script>
+/* MATERIAS: no hace falta tocar esto */
+const MATERIAS={
+  mate:{n:"Matemáticas",e:"🧮",c:"var(--mate)",s:"Números, retos y lógica"},
+  soc:{n:"Sociales",e:"🌍",c:"var(--soc)",s:"Historia, mapas y sociedad"},
+  nat:{n:"Naturales",e:"🔬",c:"var(--nat)",s:"Vida, cuerpo y planeta"},
+  plas:{n:"Plástica",e:"🎨",c:"var(--plas)",s:"Arte, color y creatividad"}
+};
+/* ACTIVIDADES: añade una línea por cada creación nueva.
+   Ejemplo:
+   {m:"mate", e:"🎲", t:"Juego de fracciones", d:"Reta a tu cerebro", f:"actividades/fracciones.html"},
+*/
+const ACTIVIDADES=[
+];
+let filtro=null;
+const $=id=>document.getElementById(id);
+function pintar(){
+  $("materias").innerHTML=Object.entries(MATERIAS).map(([k,v])=>
+    `<button class="mat" style="--c:${v.c}" aria-pressed="${filtro===k}" data-k="${k}"><span class="e">${v.e}</span><b>${v.n}</b><span class="s">${v.s}</span></button>`).join("");
+  const l=ACTIVIDADES.filter(a=>!filtro||a.m===filtro);
+  $("titulo").textContent=filtro?MATERIAS[filtro].e+" "+MATERIAS[filtro].n:"🎮 Todas las misiones";
+  $("lista").innerHTML=l.length?l.map(a=>
+    `<a class="act" style="--c:${MATERIAS[a.m].c}" href="${a.f}"><span class="e">${a.e}</span><b>${a.t}</b><small>${a.d||""}</small></a>`).join("")
+    :`<div class="vacio">🛠️ Misión en preparación. ¡Vuelve pronto!</div>`;
+  document.querySelectorAll(".mat").forEach(b=>b.onclick=()=>{filtro=filtro===b.dataset.k?null:b.dataset.k;pintar()});
+}
+pintar();
+</script>
+</body>
+</html>
